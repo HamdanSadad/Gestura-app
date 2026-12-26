@@ -663,8 +663,8 @@ private fun FeatureHubSection(
                     icon = Icons.Outlined.Gesture,
                     iconBg = MaterialTheme.colorScheme.primaryContainer,
                     iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    title = "Gestur Kamera & Tracking",
-                    subtitle = "$activeGesturesCount gestur aktif \u2022 Atur aksi & uji kamera live",
+                    title = "Gestur Jari & Tracking",
+                    subtitle = "$activeGesturesCount gestur aktif \u2022 1 jari terbuka, 4 tertutup",
                     badgeText = null,
                     onClick = onOpenAdditionalGestures
                 )

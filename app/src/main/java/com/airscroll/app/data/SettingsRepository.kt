@@ -82,11 +82,11 @@ data class AirScrollSettings(
     val voiceCommands: VoiceCommandPreferences = VoiceCommandPreferences()
 ) {
     /**
-     * Normalized displacement threshold used by the gesture detector.
-     * Sensitivity 0.0 (Rendah) -> 0.20f, 0.5 (Sedang) -> 0.145f, 1.0 (Tinggi) -> 0.09f.
+     * Normalized fingertip displacement threshold for 1-finger gestures.
+     * Sensitivity 0.0 (Rendah) -> 0.165f, 0.5 (Sedang) -> 0.115f, 1.0 (Tinggi) -> 0.065f.
      */
     val movementThreshold: Float
-        get() = 0.20f - (sensitivity.coerceIn(0f, 1f) * 0.11f)
+        get() = 0.165f - (sensitivity.coerceIn(0f, 1f) * 0.10f)
 
     val sensitivityLabel: String
         get() = when {

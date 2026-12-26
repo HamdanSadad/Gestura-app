@@ -228,7 +228,7 @@ fun AdditionalGesturesScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Gestur Kamera & Tracking",
+                        text = "Gestur Jari & Tracking",
                         style = MaterialTheme.typography.titleLarge
                     )
                 },
@@ -329,15 +329,17 @@ fun AdditionalGesturesScreen(
                                     ) {
                                         val dotColor = when {
                                             !overlayFrame.handDetected -> Color(0xFF93C5FD)
+                                            !overlayFrame.isSingleFingerPose -> Color(0xFFF59E0B)
                                             overlayFrame.isInCooldown -> Color(0xFFFBBF24)
                                             overlayFrame.isInEntryGrace -> Color(0xFFA78BFA)
                                             else -> Color(0xFF34D399)
                                         }
                                         val badgeLabel = when {
-                                            !overlayFrame.handDetected -> "Menunggu tangan..."
+                                            !overlayFrame.handDetected -> "Menunggu jari..."
+                                            !overlayFrame.isSingleFingerPose -> "Tutup 4 jari, buka 1 telunjuk"
                                             overlayFrame.isInCooldown -> "Cooldown..."
-                                            overlayFrame.isInEntryGrace -> "Menstabilkan..."
-                                            else -> "Tracking Aktif"
+                                            overlayFrame.isInEntryGrace -> "Menstabilkan 1 jari..."
+                                            else -> "1 Jari Aktif \u2022 Siap Scroll"
                                         }
                                         Box(
                                             modifier = Modifier
@@ -372,12 +374,12 @@ fun AdditionalGesturesScreen(
                                         )
                                     }
                                     Text(
-                                        text = "Pratinjau Tracking Tangan",
+                                        text = "Pratinjau Tracking 1 Jari",
                                         style = MaterialTheme.typography.titleSmall,
                                         color = Color.White
                                     )
                                     Text(
-                                        text = "Lihat rangka 21 titik tangan Anda secara real-time agar posisi & arah ayunan konsisten.",
+                                        text = "Buka 1 jari telunjuk & tutup 4 jari lainnya, lalu gerakkan ujung jari telunjuk saja untuk scroll.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFFB3B6D4),
                                         textAlign = TextAlign.Center
@@ -485,7 +487,7 @@ fun AdditionalGesturesScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Atur Aksi Gestur Kamera",
+                        text = "Atur Aksi Gestur Jari",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -630,9 +632,14 @@ private fun HandSkeletonOverlay(
     Canvas(modifier = modifier) {
         if (!frame.handDetected || frame.landmarks.size < 21) return@Canvas
 
-        val boneColor = Color(0xCC93C5FD) // Soft Blue bones
+        val boneColor = if (frame.isSingleFingerPose) {
+            Color(0xCC93C5FD) // Soft Blue bones when valid 1-finger pose
+        } else {
+            Color(0x99F59E0B) // Muted Amber when hand is open / wrong pose
+        }
         val jointColor = Color(0xFFFFFFFF)
-        val anchorRingColor = when {
+        val tipRingColor = when {
+            !frame.isSingleFingerPose -> Color(0xFFF59E0B)
             frame.isInCooldown -> Color(0xFFFBBF24)
             frame.isInEntryGrace -> Color(0xFFA78BFA)
             else -> Color(0xFF34D399)
@@ -683,21 +690,21 @@ private fun HandSkeletonOverlay(
             )
         }
 
-        // Highlight palm tracking anchor (midpoint of Wrist 0 & Middle MCP 9)
-        val anchorOffset = Offset(
-            x = offsetX + (frame.anchorX * scaledW),
-            y = offsetY + (frame.anchorY * scaledH)
+        // Highlight Index Fingertip (Landmark 8) — the active pointer for finger-only scrolling
+        val tipOffset = Offset(
+            x = offsetX + (frame.tipX * scaledW),
+            y = offsetY + (frame.tipY * scaledH)
         )
         drawCircle(
-            color = anchorRingColor.copy(alpha = 0.28f),
-            radius = 22f,
-            center = anchorOffset
+            color = tipRingColor.copy(alpha = 0.30f),
+            radius = 24f,
+            center = tipOffset
         )
         drawCircle(
-            color = anchorRingColor,
+            color = tipRingColor,
             radius = 13f,
-            center = anchorOffset,
-            style = Stroke(width = 4f)
+            center = tipOffset,
+            style = Stroke(width = 4.5f)
         )
     }
 }

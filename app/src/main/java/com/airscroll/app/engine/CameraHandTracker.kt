@@ -42,9 +42,10 @@ data class HandLandmarkPoint(
 
 data class HandTrackingOverlayFrame(
     val handDetected: Boolean = false,
+    val isSingleFingerPose: Boolean = false,
     val landmarks: List<HandLandmarkPoint> = emptyList(),
-    val anchorX: Float = 0.5f,
-    val anchorY: Float = 0.5f,
+    val tipX: Float = 0.5f,
+    val tipY: Float = 0.5f,
     val imageWidth: Int = 240,
     val imageHeight: Int = 320,
     val isInEntryGrace: Boolean = false,
@@ -503,16 +504,17 @@ class CameraHandTracker(
         if (hands.isNotEmpty() && hands[0].size >= 21) {
             val hand = hands[0]
             frameThrottler.onHandDetected(nowMs)
+            val isSingleFinger = GestureDetectorEngine.isSingleIndexFingerPose(hand)
             val detected = gestureDetector.processLandmarks(hand, nowMs)
 
             if (emitOverlayFrames) {
-                val anchorX = (hand[0].x() + hand[9].x()) * 0.5f
-                val anchorY = (hand[0].y() + hand[9].y()) * 0.5f
+                val indexTip = hand[8]
                 _trackingOverlay.value = HandTrackingOverlayFrame(
                     handDetected = true,
+                    isSingleFingerPose = isSingleFinger,
                     landmarks = hand.map { HandLandmarkPoint(it.x(), it.y()) },
-                    anchorX = anchorX,
-                    anchorY = anchorY,
+                    tipX = indexTip.x(),
+                    tipY = indexTip.y(),
                     imageWidth = uprightBitmap.width,
                     imageHeight = uprightBitmap.height,
                     isInEntryGrace = gestureDetector.isInEntryGrace(nowMs),
