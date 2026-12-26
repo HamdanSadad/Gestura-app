@@ -123,16 +123,16 @@ fun TutorialScreen(
 
             TutorialStepCard(
                 stepNumber = "2",
-                title = "Posisi HP & Cara Gerakan Tangan yang Konsisten",
-                body = "\u2022 Letakkan HP di stand/sandaran dengan jarak tangan sekitar 30\u201360 cm di depan kamera depan.\n" +
-                    "\u2022 Pastikan ruangan cukup terang agar 21 titik tangan terbaca stabil.\n" +
-                    "\u2022 Saat mengangkat tangan masuk ke kamera, jeda sejenak (~0,2 detik) sampai titik indikator menyala hijau, lalu ayunkan tangan tegas lurus ke atas (Swipe Up) atau ke bawah (Swipe Down)."
+                title = "Aturan 1 Jari Terbuka & 4 Jari Tertutup",
+                body = "\u2022 Gestur hanya merespons jika 1 jari telunjuk terbuka dan 4 jari lainnya (jempol, tengah, manis, kelingking) tertutup rapat — sehingga tangan terbuka biasa tidak akan salah scroll.\n" +
+                    "\u2022 Cukup gerakkan jari telunjuk saja ke atas (Swipe Up) atau ke bawah (Swipe Down), tidak perlu mengayunkan seluruh tangan.\n" +
+                    "\u2022 Letakkan HP di jarak 30\u201360 cm dengan pencahayaan cukup."
             )
 
             TutorialStepCard(
                 stepNumber = "3",
-                title = "Uji Live Tracking & Ganti Aksi Gestur",
-                body = "Buka menu Gestur Kamera & Tracking untuk melihat kamera live beserta rangka 21 titik tangan Anda secara langsung. Di halaman yang sama, Anda bisa mengganti fungsi setiap gerakan tangan (Swipe Up, Down, Kanan, Kiri, Jeda/Putar, atau Nonaktif) sesuai keinginan.",
+                title = "Uji Live Tracking & Ganti Aksi Gestur Jari",
+                body = "Buka menu Gestur Jari & Tracking untuk melihat cincin target tepat di ujung jari telunjuk Anda secara real-time. Pastikan status berubah menjadi '1 Jari Aktif \u2022 Siap Scroll'. Anda juga bisa mengganti aksi setiap gerakan jari sesuai keinginan.",
                 actionContent = {
                     Button(
                         onClick = onOpenGestureCamera,
@@ -145,7 +145,7 @@ fun TutorialScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Buka Gestur Kamera & Tracking")
+                        Text(text = "Buka Gestur Jari & Tracking")
                     }
                 }
             )
