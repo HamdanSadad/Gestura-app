@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gestura</string>
+    <string name="accessibility_service_label">Gestura Touch Control</string>
+    <string name="accessibility_service_description">Mengirim gestur scroll dan navigasi halus ke layar berdasarkan gerakan tangan atau perintah suara. Tidak membaca atau menyimpan isi layar.</string>
+</resources>

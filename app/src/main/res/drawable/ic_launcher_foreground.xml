@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer minimalist futuristic ring framing the gesture emblem -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#DBEAFE"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="2.5"
+        android:pathData="M54,26 A28,28 0 1,0 82,54" />
+    <!-- Sleek double upward wave / motion chevron representing touch-free Gestura scroll -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.5"
+        android:pathData="M37,54 L54,37 L71,54" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#BFDBFE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.5"
+        android:pathData="M42,68 L54,56 L66,68" />
+    <!-- Luminous tracking dot at apex -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M54,28m-3.8,0a3.8,3.8 0,1 1,7.6 0a3.8,3.8 0,1 1,-7.6 0" />
+</vector>
